@@ -124,7 +124,7 @@ export const partners = [
     code: 'ТТ',
     mark: 'tourism',
     logoStyle: 'stack',
-    accent: '#0D9488',
+    accent: '#087A78',
     surface: '#F0FAF9',
   },
   {
@@ -134,8 +134,8 @@ export const partners = [
     code: 'RT',
     mark: 'marketplace',
     logoStyle: 'serif',
-    accent: '#7C3AED',
-    surface: '#F5F0FF',
+    accent: '#5B4B8A',
+    surface: '#F4F1FA',
   },
   {
     name: 'LENDOSO',
@@ -144,8 +144,8 @@ export const partners = [
     code: 'LD',
     mark: 'saas',
     logoStyle: 'tech',
-    accent: '#2563EB',
-    surface: '#EFF6FF',
+    accent: '#245D8F',
+    surface: '#EEF5F8',
   },
   {
     name: 'CRM-ПРОЕКТЫ',
@@ -154,7 +154,7 @@ export const partners = [
     code: 'CRM',
     mark: 'automation',
     logoStyle: 'mono',
-    accent: '#36465F',
+    accent: '#263849',
     surface: '#F0F3F8',
   },
 ];

@@ -83,7 +83,26 @@ img {
 }
 
 .section {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(7, 22, 34, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 22, 34, 0.026) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 74%, transparent);
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section--muted {
@@ -104,10 +123,23 @@ img {
 
 .section-heading--wide {
   display: grid;
+  position: relative;
   grid-template-columns: minmax(260px, 0.9fr) minmax(280px, 1.1fr);
   gap: 20px 56px;
   max-width: none;
   align-items: end;
+}
+
+.section-heading--wide::after {
+  content: 'A3 / 1:1';
+  position: absolute;
+  top: 4px;
+  right: 0;
+  color: rgba(7, 22, 34, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 
 .section-heading--wide .section-kicker {
@@ -608,6 +640,62 @@ img {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.blueprint-zone {
+  position: absolute;
+  color: rgba(79, 91, 99, 0.26);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 1.5em;
+  white-space: nowrap;
+}
+
+.blueprint-zone--top {
+  top: 11%;
+  left: 19%;
+}
+
+.blueprint-zone--side {
+  top: 34%;
+  left: 4%;
+  writing-mode: vertical-rl;
+  letter-spacing: 1.1em;
+}
+
+.blueprint-titleblock {
+  position: absolute;
+  right: 5%;
+  bottom: 4%;
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(92px, auto);
+  width: 340px;
+  border: 1px solid rgba(79, 91, 99, 0.22);
+  color: rgba(79, 91, 99, 0.54);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.blueprint-titleblock b,
+.blueprint-titleblock i,
+.blueprint-titleblock em {
+  padding: 7px 8px;
+  border-color: rgba(79, 91, 99, 0.18);
+  font-style: normal;
+}
+
+.blueprint-titleblock b {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid rgba(79, 91, 99, 0.18);
+}
+
+.blueprint-titleblock i {
+  border-right: 1px solid rgba(79, 91, 99, 0.18);
 }
 
 @keyframes blueprint-draw {
@@ -1161,17 +1249,36 @@ img {
 .partners-carousel {
   position: relative;
   overflow: hidden;
-  padding: 8px 0;
+  padding: 12px 0;
   border-top: 1px solid rgba(7, 22, 34, 0.07);
   border-bottom: 1px solid rgba(7, 22, 34, 0.07);
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 
+.partners-carousel::before,
+.partners-carousel::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(7, 22, 34, 0.12);
+}
+
+.partners-carousel::before {
+  left: 4%;
+}
+
+.partners-carousel::after {
+  right: 4%;
+}
+
 .partners-track {
   display: flex;
   width: max-content;
-  gap: 8px;
-  animation: partners-marquee 38s linear infinite;
+  gap: 10px;
+  animation: partners-marquee 34s linear infinite;
 }
 
 .partners-carousel:hover .partners-track {
@@ -1181,21 +1288,48 @@ img {
 .partner-logo-card {
   --partner-accent: var(--teal);
   --partner-surface: #f2f5f4;
+  position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
-  width: 276px;
-  min-height: 196px;
-  padding: 24px 22px 18px;
-  border: 1px solid rgba(7, 22, 34, 0.055);
-  border-radius: 7px;
+  width: 312px;
+  min-height: 206px;
+  padding: 30px 24px 20px;
+  border: 1px solid rgba(7, 22, 34, 0.065);
+  border-radius: 8px;
   background:
-    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--partner-accent) 7%, transparent), transparent 42%),
+    linear-gradient(rgba(7, 22, 34, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 22, 34, 0.022) 1px, transparent 1px),
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--partner-accent) 6%, transparent), transparent 43%),
     #fbfbf8;
-  box-shadow: 0 10px 30px rgba(7, 22, 34, 0.035);
+  background-size: 24px 24px, 24px 24px, auto, auto;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 10px 30px rgba(7, 22, 34, 0.035);
   transition:
     transform 220ms var(--ease-out),
     border-color 220ms var(--ease-out),
     box-shadow 220ms var(--ease-out);
+}
+
+.partner-logo-card::before,
+.partner-logo-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.partner-logo-card::before {
+  inset: 10px;
+  border: 1px solid rgba(7, 22, 34, 0.045);
+}
+
+.partner-logo-card::after {
+  right: 16px;
+  bottom: 16px;
+  width: 52px;
+  height: 52px;
+  border-right: 1px solid color-mix(in srgb, var(--partner-accent) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--partner-accent) 30%, transparent);
 }
 
 .partner-logo-card:hover {
@@ -1204,12 +1338,23 @@ img {
   box-shadow: 0 16px 38px rgba(7, 22, 34, 0.07);
 }
 
+.partner-logo-card__zone {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: rgba(7, 22, 34, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
 .partner-logo-card__brand {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 14px;
-  min-height: 124px;
+  gap: 13px;
+  min-height: 126px;
 }
 
 .partner-logo-card__brand.logo-style-stack {
@@ -1233,8 +1378,8 @@ img {
 .partner-logo-card__mark {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 54px;
+  height: 54px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -1242,8 +1387,9 @@ img {
 }
 
 .partner-logo-card__mark svg {
-  width: 46px;
-  height: 46px;
+  width: 54px;
+  height: 54px;
+  overflow: visible;
 }
 
 .partner-logo-card__mark path,
@@ -1251,9 +1397,26 @@ img {
 .partner-logo-card__mark rect {
   fill: none;
   stroke: currentColor;
-  stroke-width: 4;
+  stroke-width: 3.5;
   stroke-linecap: square;
   stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+
+.partner-logo-card__mark .mark-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.partner-logo-card__mark .mark-ghost {
+  opacity: 0.32;
+  stroke-width: 2;
+}
+
+.partner-logo-card:hover .partner-logo-card__mark path,
+.partner-logo-card:hover .partner-logo-card__mark circle,
+.partner-logo-card:hover .partner-logo-card__mark rect {
+  animation: mark-calibrate 900ms var(--ease-out) both;
 }
 
 .partner-logo-card__identity {
@@ -1267,7 +1430,7 @@ img {
 .partner-logo-card__identity strong {
   color: #171c21;
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: 0;
@@ -1278,11 +1441,11 @@ img {
 }
 
 .logo-style-serif .partner-logo-card__identity strong {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.34rem;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 1.42rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
 
 .logo-style-warm .partner-logo-card__identity strong {
@@ -1301,14 +1464,14 @@ img {
 
 .logo-style-tech .partner-logo-card__identity strong {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .logo-style-mono .partner-logo-card__identity strong {
   font-family: var(--font-mono);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -1338,7 +1501,7 @@ img {
   margin: 0;
   color: var(--partner-accent);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1358,7 +1521,19 @@ img {
   }
 
   to {
-    transform: translateX(calc(-50% - 8px));
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
+@keyframes mark-calibrate {
+  0% {
+    stroke-dasharray: 1 12;
+    opacity: 0.38;
+  }
+
+  100% {
+    stroke-dasharray: 40 0;
+    opacity: 1;
   }
 }
 
@@ -1808,6 +1983,8 @@ img {
   .blueprint-axis,
   .blueprint-circle,
   .blueprint-dimension,
+  .blueprint-zone,
+  .blueprint-titleblock,
   .blueprint-stamp {
     display: none;
   }

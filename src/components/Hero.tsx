@@ -22,6 +22,13 @@ export function Hero() {
           <i />
           <b>ГОСТ 2.307</b>
         </span>
+        <span className="blueprint-zone blueprint-zone--top">01 02 03 04 05</span>
+        <span className="blueprint-zone blueprint-zone--side">A B C D</span>
+        <span className="blueprint-titleblock">
+          <b>ПРОМАВТОМАТИКА</b>
+          <i>СИСТЕМА / САЙТ / CRM</i>
+          <em>МАСШТАБ 1:1</em>
+        </span>
         <span className="blueprint-stamp">КБ-ПА / ЛИСТ 01</span>
         <span className="blueprint-label blueprint-label--one">SYS-04 / FLOW MAP</span>
         <span className="blueprint-label blueprint-label--two">R 12.8 / MODULE GRID</span>

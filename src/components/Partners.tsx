@@ -2,45 +2,51 @@ import { partners } from '../data/siteData';
 import type { CSSProperties } from 'react';
 
 function PartnerMark({ mark }: { mark: string }) {
+  if (mark === 'tourism') {
+    return (
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle className="mark-ghost" cx="32" cy="32" r="23" />
+        <path d="M16 36c8-9 18-11 32-7" />
+        <path d="M20 42c8-5 18-5 28 0" />
+        <path className="mark-fill" d="M32 15 38 32 32 29 26 32 32 15Z" />
+      </svg>
+    );
+  }
+
+  if (mark === 'marketplace') {
+    return (
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M18 24h28l-3 24H21L18 24Z" />
+        <path d="M24 24c0-8 16-8 16 0" />
+        <path className="mark-fill" d="M43 15h7v7h-7zM14 42h7v7h-7z" />
+      </svg>
+    );
+  }
+
+  if (mark === 'saas') {
+    return (
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M16 18h32v20H16z" />
+        <path d="M24 46h16M32 38v8" />
+        <path className="mark-fill" d="M23 25h7v7h-7zM34 25h7v7h-7z" />
+      </svg>
+    );
+  }
+
+  if (mark === 'automation') {
+    return (
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M15 20h34v24H15z" />
+        <path d="M23 28h18M23 36h10" />
+        <path className="mark-fill" d="M45 28h5v5h-5zM36 36h5v5h-5z" />
+      </svg>
+    );
+  }
+
   if (mark === 'tree') {
     return (
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <path d="M32 9 47 25H36l12 14H34v16h-4V39H16l12-14H17L32 9Z" />
-      </svg>
-    );
-  }
-
-  if (mark === 'table') {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="31" r="17" />
-        <path d="M22 31h20M32 21v20M18 50h28" />
-      </svg>
-    );
-  }
-
-  if (mark === 'allegro') {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M13 42 31 14l20 36H39l-8-15-8 15H11l2-8Z" />
-      </svg>
-    );
-  }
-
-  if (mark === 'north') {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 8 45 32H35v24h-6V32H19L32 8Z" />
-        <path d="M16 48h32" />
-      </svg>
-    );
-  }
-
-  if (mark === 'ledger') {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M18 14h28v36H18z" />
-        <path d="M26 14v36M18 24h28M18 34h28M18 44h28" />
       </svg>
     );
   }
@@ -95,6 +101,9 @@ export function Partners() {
                   } as CSSProperties
                 }
               >
+                <span className="partner-logo-card__zone" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')} / КБ-ПА
+                </span>
                 <div className={`partner-logo-card__brand logo-style-${partner.logoStyle}`}>
                   <div className="partner-logo-card__mark" aria-hidden="true">
                     <PartnerMark mark={partner.mark} />
