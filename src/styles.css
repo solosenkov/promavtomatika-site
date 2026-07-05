@@ -1456,6 +1456,34 @@ img {
   max-width: 48rem;
 }
 
+.case-card__link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 24px;
+  color: var(--teal-dark);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-card__link::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-left: 12px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 180ms var(--ease-out);
+}
+
+.case-card__link:hover::after {
+  transform: scaleX(1.35);
+}
+
 .case-card .case-logo {
   background:
     linear-gradient(180deg, rgba(7, 22, 34, 0.93), rgba(7, 22, 34, 0.82)),

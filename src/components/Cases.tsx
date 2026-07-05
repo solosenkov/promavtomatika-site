@@ -26,6 +26,11 @@ export function Cases() {
                 <h3>{caseItem.title}</h3>
                 <h4>{caseItem.subtitle}</h4>
                 <p>{caseItem.text}</p>
+                {caseItem.url && (
+                  <a className="case-card__link" href={caseItem.url} target="_blank" rel="noreferrer">
+                    Смотреть проект
+                  </a>
+                )}
               </article>
             );
           })}
