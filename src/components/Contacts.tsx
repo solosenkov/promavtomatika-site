@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Mail, MapPin, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 
 export function Contacts() {
@@ -24,17 +24,13 @@ export function Contacts() {
           </p>
 
           <div className="contact-list">
-            <a href="mailto:info@prom.avto-digital.ru">
+            <a href="mailto:nuzhe@yandex.ru">
               <Mail size={20} />
-              info@prom.avto-digital.ru
+              nuzhe@yandex.ru
             </a>
-            <a href="https://t.me/prom.avto_digital">
+            <a href="https://t.me/solosenkoff">
               <Send size={20} />
-              @prom.avto_digital
-            </a>
-            <a href="tel:+79000000000">
-              <Phone size={20} />
-              +7 (900) 000-00-00
+              @solosenkoff
             </a>
             <span>
               <MapPin size={20} />
@@ -63,27 +59,16 @@ export function Contacts() {
               autoComplete="organization"
             />
           </label>
-          <div className="form-row">
-            <label>
-              E-mail
-              <input
-                name="email"
-                type="email"
-                placeholder="mail@example.ru"
-                autoComplete="email"
-                required
-              />
-            </label>
-            <label>
-              Телефон
-              <input
-                name="phone"
-                type="tel"
-                placeholder="+7 900 000-00-00"
-                autoComplete="tel"
-              />
-            </label>
-          </div>
+          <label>
+            E-mail
+            <input
+              name="email"
+              type="email"
+              placeholder="mail@example.ru"
+              autoComplete="email"
+              required
+            />
+          </label>
           <label>
             Описание задачи
             <textarea
