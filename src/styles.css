@@ -251,9 +251,9 @@ img {
 .logo__text small {
   color: rgba(255, 255, 255, 0.54);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -343,9 +343,38 @@ img {
   color: rgba(79, 91, 99, 0.34);
 }
 
+.hero-blueprint::before,
+.hero-blueprint::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(79, 91, 99, 0.15);
+  opacity: 0.8;
+}
+
+.hero-blueprint::before {
+  top: 10%;
+  right: 12%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 55% 50%, 55% 100%, 0 100%);
+  animation: blueprint-pulse 7s ease-in-out infinite;
+}
+
+.hero-blueprint::after {
+  left: 6%;
+  bottom: 18%;
+  width: 330px;
+  height: 118px;
+  border-width: 1px 0 0 1px;
+  transform: skewX(-8deg);
+}
+
 .blueprint-line {
   position: absolute;
   background: currentColor;
+  transform-origin: left center;
+  animation: blueprint-draw 1100ms var(--ease-out) both;
 }
 
 .blueprint-line--h {
@@ -360,6 +389,17 @@ img {
   right: 24%;
   width: 1px;
   height: 260px;
+  transform-origin: center top;
+  animation-name: blueprint-draw-y;
+}
+
+.blueprint-line--short {
+  top: 34%;
+  left: 13%;
+  width: 230px;
+  height: 1px;
+  opacity: 0.46;
+  animation-delay: 160ms;
 }
 
 .blueprint-corner {
@@ -368,6 +408,7 @@ img {
   height: 92px;
   border-color: currentColor;
   border-style: solid;
+  animation: blueprint-pulse 6s ease-in-out infinite;
 }
 
 .blueprint-corner--one {
@@ -439,6 +480,180 @@ img {
   bottom: 28%;
   transform: rotate(-90deg);
   transform-origin: right center;
+}
+
+.blueprint-axis {
+  position: absolute;
+  width: 168px;
+  height: 168px;
+  opacity: 0.46;
+}
+
+.blueprint-axis::before,
+.blueprint-axis::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.blueprint-axis::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.blueprint-axis::after {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+}
+
+.blueprint-axis--one {
+  top: 19%;
+  right: 19%;
+}
+
+.blueprint-axis--two {
+  left: 22%;
+  bottom: 21%;
+  width: 112px;
+  height: 112px;
+  opacity: 0.28;
+}
+
+.blueprint-circle {
+  position: absolute;
+  border: 1px solid rgba(79, 91, 99, 0.22);
+  border-radius: 50%;
+  animation: blueprint-pulse 8s ease-in-out infinite;
+}
+
+.blueprint-circle::before,
+.blueprint-circle::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  border: 1px solid rgba(79, 91, 99, 0.12);
+  inset: 16px;
+}
+
+.blueprint-circle::after {
+  inset: 38%;
+  background: rgba(79, 91, 99, 0.14);
+}
+
+.blueprint-circle--one {
+  top: 41%;
+  right: 32%;
+  width: 116px;
+  height: 116px;
+}
+
+.blueprint-circle--two {
+  left: 39%;
+  bottom: 16%;
+  width: 78px;
+  height: 78px;
+  opacity: 0.72;
+}
+
+.blueprint-dimension {
+  position: absolute;
+  display: grid;
+  gap: 8px;
+  color: rgba(79, 91, 99, 0.46);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: blueprint-flicker 5.8s ease-in-out infinite;
+}
+
+.blueprint-dimension i {
+  display: block;
+  width: 154px;
+  height: 16px;
+  border-right: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+.blueprint-dimension b {
+  font-weight: 700;
+}
+
+.blueprint-dimension--one {
+  top: 29%;
+  left: 19%;
+}
+
+.blueprint-dimension--two {
+  right: 18%;
+  bottom: 16%;
+  transform: rotate(-90deg);
+}
+
+.blueprint-stamp {
+  position: absolute;
+  right: 7%;
+  bottom: 9%;
+  padding: 8px 12px;
+  border: 1px solid rgba(79, 91, 99, 0.22);
+  color: rgba(79, 91, 99, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes blueprint-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes blueprint-draw-y {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes blueprint-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes blueprint-flicker {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+
+  45% {
+    opacity: 0.7;
+  }
 }
 
 .hero-grid {
@@ -588,6 +803,12 @@ img {
   font-weight: 700;
   line-height: 1.02;
   text-wrap: balance;
+}
+
+.metric-card:nth-child(2) strong {
+  max-width: 9.5rem;
+  font-size: clamp(1.1rem, 1.55vw, 1.42rem);
+  line-height: 1.08;
 }
 
 .hero-visual {
@@ -839,6 +1060,10 @@ img {
     border-color 180ms var(--ease-out);
 }
 
+.case-card::before {
+  content: none;
+}
+
 .case-card:hover {
   transform: translateY(-3px);
   border-color: rgba(17, 154, 150, 0.34);
@@ -849,28 +1074,9 @@ img {
 
 .case-card__head {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-start;
   margin-bottom: 28px;
-}
-
-.case-arrow {
-  width: 36px;
-  height: 36px;
-  padding: 8px;
-  border: 1px solid rgba(7, 22, 34, 0.1);
-  border-radius: 999px;
-  color: rgba(7, 22, 34, 0.48);
-  transition:
-    transform 180ms var(--ease-out),
-    color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out);
-}
-
-.case-card:hover .case-arrow {
-  transform: translate(2px, -2px);
-  border-color: rgba(17, 154, 150, 0.34);
-  color: var(--teal-dark);
 }
 
 .case-card h3 {
@@ -1597,7 +1803,12 @@ img {
 
   .blueprint-label,
   .blueprint-line--v,
-  .blueprint-corner--two {
+  .blueprint-corner--two,
+  .blueprint-line--short,
+  .blueprint-axis,
+  .blueprint-circle,
+  .blueprint-dimension,
+  .blueprint-stamp {
     display: none;
   }
 

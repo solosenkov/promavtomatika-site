@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { cases } from '../data/siteData';
 
 export function Cases() {
@@ -23,7 +22,6 @@ export function Cases() {
                   <div className="case-logo">
                     <Icon size={24} />
                   </div>
-                  <ArrowUpRight className="case-arrow" size={20} />
                 </div>
                 <h3>{caseItem.title}</h3>
                 <h4>{caseItem.subtitle}</h4>

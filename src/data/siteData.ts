@@ -29,8 +29,8 @@ export const navItems = [
 
 export const metrics = [
   { label: 'Опыт', value: '8+ лет' },
-  { label: 'Проекты', value: '40+ завершённых проектов' },
-  { label: 'Регионы', value: 'РФ и СНГ' },
+  { label: 'Проекты', value: '20+ завершённых проектов' },
+  { label: 'Регионы', value: 'РФ, СНГ, Азия' },
 ];
 
 export const audiences = [
@@ -91,111 +91,71 @@ export const services = [
 
 export const cases = [
   {
-    icon: Building2,
-    title: 'ОБПмУ по городу Орёл',
-    subtitle: 'Сайт и учёт заявок для городского бюджетного предприятия',
-    text: 'Обновили публичный сайт, структурировали услуги и добавили понятную форму обращений. Внутри настроили учёт заявок со статусами, ответственными и базовой отчётностью.',
-  },
-  {
-    icon: BookOpen,
-    title: 'Музей Красного дерева, Суздаль',
-    subtitle: 'Сайт для музея с календарём событий',
-    text: 'Собрали спокойный визуальный стиль, каталог экспозиций и календарь мероприятий. Администраторы получили простой сценарий публикации новостей и событий без участия разработчика.',
-  },
-  {
-    icon: Banknote,
-    title: 'Сеть столовых «Тёща на кухне»',
-    subtitle: 'Сайт сети столовых и сбор обратной связи',
-    text: 'Запустили сайт с адресами точек, меню и формой обратной связи. Руководитель видит обращения по филиалам, а команда быстрее реагирует на повторяющиеся вопросы гостей.',
-  },
-  {
     icon: BriefcaseBusiness,
-    title: 'Компания «Аллегро», г. Орёл',
-    subtitle: 'Корпоративный сайт и CRM для отдела продаж',
-    text: 'Пересобрали структуру корпоративного сайта и подключили CRM для обработки входящих заявок. Отдел продаж получил единый журнал лидов, задач и источников обращений.',
+    title: 'Tolik Tours, Нячанг',
+    subtitle: 'Полная цифровая автоматизация тур-агентства',
+    text: 'Сайт, CRM и Telegram-бот под ключ. Самое популярное тур-агентство в Нячанге теперь принимает заявки 24/7: сайт генерирует лиды, бот записывает клиентов, CRM ведёт учёт расписания и заявок. Полный цикл — от привлечения до записи — без ручного ввода.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'RikiTiki, Вьетнам',
+    subtitle: 'Маркетплейс детских услуг',
+    text: 'Веб-платформа, связывающая родителей и провайдеров детских услуг (аниматоры, площадки, мероприятия). Лучший детский маркетплейс Вьетнама. Многоязычный интерфейс (RU/EN/VN), система бронирования, Telegram-бот для уведомлений. Mobile-first, адаптивный дизайн.',
+  },
+  {
+    icon: DatabaseZap,
+    title: 'Lendoso — AI-аудит лендингов',
+    subtitle: 'SaaS-платформа для автоматического QA',
+    text: 'Сервис автоматического аудита лендингов: ввод URL — Playwright собирает данные DOM, скриншоты, ошибки консоли. AI анализирует UX, контент и конверсию. Время проверки одного лендинга сократилось с 2 часов до 2 минут. Двуязычный интерфейс, архив проверок.',
+  },
+  {
+    icon: Building2,
+    title: 'CRM для частных заказчиков',
+    subtitle: 'Автоматизация бизнес-процессов',
+    text: 'Множество CRM-систем и решений для автоматизации малого бизнеса: учёт клиентов, заявок, записей, расписаний. Интеграции с мессенджерами (Telegram, WhatsApp), платёжными системами, 1С. Каждая система заменяла ручное ведение таблиц и бумажных журналов.',
   },
 ];
 
 export const partners = [
   {
-    name: 'ОРЁЛ',
-    fullName: 'ОБПмУ по городу Орёл',
-    descriptor: 'Городская инфраструктура',
-    code: 'ОР',
-    mark: 'municipal',
+    name: 'TOLIK TOURS',
+    fullName: 'Tolik Tours, Нячанг',
+    descriptor: 'Туризм и автоматизация',
+    code: 'ТТ',
+    mark: 'tourism',
     logoStyle: 'stack',
-    accent: '#167D7F',
-    surface: '#F1F7F7',
+    accent: '#0D9488',
+    surface: '#F0FAF9',
   },
   {
-    name: 'REDWOOD',
-    fullName: 'Музей Красного дерева',
-    descriptor: 'Культура и события',
-    code: 'RM',
-    mark: 'tree',
+    name: 'RIKITIKI',
+    fullName: 'RikiTiki — маркетплейс детских услуг',
+    descriptor: 'Маркетплейс и бронирование',
+    code: 'RT',
+    mark: 'marketplace',
     logoStyle: 'serif',
-    accent: '#8F3F2D',
-    surface: '#F8F1ED',
+    accent: '#7C3AED',
+    surface: '#F5F0FF',
   },
   {
-    name: 'Тёща',
-    fullName: 'Сеть столовых «Тёща на кухне»',
-    descriptor: 'Сеть общепита',
-    code: 'ТК',
-    mark: 'table',
-    logoStyle: 'warm',
-    accent: '#C7872C',
-    surface: '#FAF4E8',
-  },
-  {
-    name: 'Allegro',
-    fullName: 'Компания «Аллегро»',
-    descriptor: 'Продажи и CRM',
-    code: 'AG',
-    mark: 'allegro',
-    logoStyle: 'italic',
-    accent: '#254E7B',
-    surface: '#EEF3F8',
-  },
-  {
-    name: 'North Service',
-    fullName: 'Северный сервисный центр',
-    descriptor: 'Сервисные заявки',
-    code: 'NS',
-    mark: 'north',
+    name: 'LENDOSO',
+    fullName: 'Lendoso — AI-аудит лендингов',
+    descriptor: 'SaaS и автоматизация QA',
+    code: 'LD',
+    mark: 'saas',
     logoStyle: 'tech',
-    accent: '#315D5F',
-    surface: '#EEF5F4',
+    accent: '#2563EB',
+    surface: '#EFF6FF',
   },
   {
-    name: 'ПромТех Учёт',
-    fullName: 'ПромТех Учёт',
-    descriptor: 'Учётные системы',
-    code: 'ПУ',
-    mark: 'ledger',
+    name: 'CRM-ПРОЕКТЫ',
+    fullName: 'CRM и автоматизация для частных заказчиков',
+    descriptor: 'Автоматизация бизнес-процессов',
+    code: 'CRM',
+    mark: 'automation',
     logoStyle: 'mono',
     accent: '#36465F',
     surface: '#F0F3F8',
-  },
-  {
-    name: 'Горпространства',
-    fullName: 'Городские пространства',
-    descriptor: 'Публичные сервисы',
-    code: 'ГП',
-    mark: 'city',
-    logoStyle: 'wide',
-    accent: '#4B6B4F',
-    surface: '#F0F5EF',
-  },
-  {
-    name: 'Лаб. решений',
-    fullName: 'Лаборатория решений',
-    descriptor: 'Автоматизация',
-    code: 'ЛР',
-    mark: 'lab',
-    logoStyle: 'light',
-    accent: '#5B5069',
-    surface: '#F4F1F7',
   },
 ];
 
@@ -206,4 +166,10 @@ export const principles = [
   { icon: Handshake, text: 'Спокойная коммуникация без технической воды' },
 ];
 
-export const workflow = ['Анализ', 'Проектирование', 'Разработка', 'Запуск', 'Сопровождение'];
+export const workflow = ['Анализ', 'Проектирование', 'Разработка', 'Тестирование', 'Запуск', 'Сопровождение'];
+
+export const githubUrl = 'https://github.com/solosenkov';
+export const projectUrls = {
+  tolikTours: 'https://toliktours.ru',
+  rikitiki: 'https://riki-tiki.org',
+};

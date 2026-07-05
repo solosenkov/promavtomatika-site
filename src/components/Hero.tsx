@@ -7,8 +7,22 @@ export function Hero() {
       <div className="hero-blueprint" aria-hidden="true">
         <span className="blueprint-line blueprint-line--h" />
         <span className="blueprint-line blueprint-line--v" />
+        <span className="blueprint-line blueprint-line--short" />
         <span className="blueprint-corner blueprint-corner--one" />
         <span className="blueprint-corner blueprint-corner--two" />
+        <span className="blueprint-axis blueprint-axis--one" />
+        <span className="blueprint-axis blueprint-axis--two" />
+        <span className="blueprint-circle blueprint-circle--one" />
+        <span className="blueprint-circle blueprint-circle--two" />
+        <span className="blueprint-dimension blueprint-dimension--one">
+          <i />
+          <b>2480</b>
+        </span>
+        <span className="blueprint-dimension blueprint-dimension--two">
+          <i />
+          <b>ГОСТ 2.307</b>
+        </span>
+        <span className="blueprint-stamp">КБ-ПА / ЛИСТ 01</span>
         <span className="blueprint-label blueprint-label--one">SYS-04 / FLOW MAP</span>
         <span className="blueprint-label blueprint-label--two">R 12.8 / MODULE GRID</span>
       </div>
@@ -16,7 +30,7 @@ export function Hero() {
         <div className="hero-copy">
           <p className="eyebrow">
             <BriefcaseBusiness size={16} />
-            IT-консалтинг и цифровая студия
+            Конструкторское бюро цифровых систем
           </p>
           <h1>Цифровые решения для бизнеса и бюджетных организаций</h1>
           <p className="hero-lead">
