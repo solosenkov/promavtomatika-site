@@ -1,0 +1,21 @@
+[Unit]
+Description=Promavtomatika contact form API
+After=network.target
+
+[Service]
+Type=simple
+User=promavtomatika-api
+Group=promavtomatika-api
+WorkingDirectory=/opt/promavtomatika-contact-api
+EnvironmentFile=/etc/promavtomatika-contact-api/env
+ExecStart=/usr/bin/node /opt/promavtomatika-contact-api/server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/promavtomatika-contact-api
+
+[Install]
+WantedBy=multi-user.target

@@ -1,15 +1,42 @@
 import { Mail, MapPin, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 
+const contactEndpoint =
+  import.meta.env.VITE_CONTACT_ENDPOINT || 'https://api.promavtomatika.site:8443/contact';
+
 export function Contacts() {
   const [status, setStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    console.info('Заявка с сайта:', Object.fromEntries(formData.entries()));
-    setStatus('Заявка подготовлена. После подключения обработчика форма будет отправлять данные.');
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    setIsSubmitting(true);
+    setStatus('');
+
+    try {
+      const response = await fetch(contactEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error('Request failed');
+      }
+
+      setStatus('Заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+      form.reset();
+    } catch {
+      setStatus('Не удалось отправить заявку. Напишите напрямую в Telegram или на почту.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -40,6 +67,14 @@ export function Contacts() {
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>
+          <input
+            className="contact-form__trap"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <label>
             Имя
             <input
@@ -78,8 +113,8 @@ export function Contacts() {
               required
             />
           </label>
-          <button className="button button--primary button--large" type="submit">
-            Отправить заявку
+          <button className="button button--primary button--large" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Отправляем' : 'Отправить заявку'}
           </button>
           {status && <p className="form-status">{status}</p>}
         </form>
