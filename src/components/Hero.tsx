@@ -2,6 +2,8 @@ import { ArrowDownRight, BriefcaseBusiness } from 'lucide-react';
 import { metrics } from '../data/siteData';
 
 export function Hero() {
+  const assetBase = import.meta.env.BASE_URL;
+
   return (
     <section className="hero section-pad" id="home">
       <div className="hero-intro" aria-hidden="true">
@@ -114,7 +116,7 @@ export function Hero() {
         </div>
 
         <div className="hero-visual" aria-label="Абстрактная схема цифровой системы">
-          <img src="/hero-digital-systems.png" alt="" />
+          <img src={`${assetBase}hero-digital-systems.png`} alt="" />
           <div className="system-note system-note--top">
             <span>CRM</span>
             Заявки и статусы
