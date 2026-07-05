@@ -4,6 +4,53 @@ import { metrics } from '../data/siteData';
 export function Hero() {
   return (
     <section className="hero section-pad" id="home">
+      <div className="hero-intro" aria-hidden="true">
+        <div className="hero-intro__grid" />
+        <svg className="hero-intro__drawing" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+          <g className="intro-airframe">
+            <path className="intro-stroke intro-stroke--slow" d="M202 414 C342 328 492 286 650 292 C815 298 970 348 1138 438" />
+            <path className="intro-stroke" d="M430 392 L610 232 L706 408 L936 310" />
+            <path className="intro-stroke" d="M568 298 L664 408 L540 476" />
+            <path className="intro-stroke" d="M776 344 L858 470 L1018 510" />
+            <path className="intro-stroke intro-stroke--fine" d="M246 424 L544 424 M702 424 L1128 424" />
+          </g>
+
+          <g className="intro-modules">
+            <rect className="intro-stroke" x="184" y="124" width="146" height="92" />
+            <path className="intro-stroke intro-stroke--fine" d="M210 154 H304 M210 184 H276" />
+            <rect className="intro-stroke" x="1030" y="154" width="192" height="118" />
+            <path className="intro-stroke intro-stroke--fine" d="M1060 188 H1188 M1060 222 H1142 M1060 244 H1200" />
+            <path className="intro-stroke" d="M330 170 H468 V292 M1030 214 H914 V330" />
+          </g>
+
+          <g className="intro-mechanics">
+            <circle className="intro-stroke intro-stroke--slow" cx="748" cy="426" r="98" />
+            <circle className="intro-stroke intro-stroke--fine" cx="748" cy="426" r="48" />
+            <path className="intro-stroke intro-stroke--fine" d="M748 328 V524 M650 426 H846 M680 358 L816 494 M816 358 L680 494" />
+            <path className="intro-stroke" d="M888 574 h250 v84 H888z M916 604 h78 M916 630 h154" />
+          </g>
+
+          <g className="intro-nodes">
+            <circle cx="430" cy="392" r="6" />
+            <circle cx="610" cy="232" r="6" />
+            <circle cx="936" cy="310" r="6" />
+            <circle cx="748" cy="426" r="7" />
+            <circle cx="1138" cy="438" r="6" />
+          </g>
+
+          <g className="intro-labels">
+            <text x="184" y="96">КБ-ПА / ЛИСТ 00</text>
+            <text x="430" y="214">AIRFRAME CONTOUR</text>
+            <text x="1030" y="132">RELAY MODULE</text>
+            <text x="888" y="552">CONTROL BLOCK</text>
+            <text x="112" y="714">ГОСТ 2.307 / МАСШТАБ 1:1</text>
+          </g>
+        </svg>
+        <div className="hero-intro__title">
+          <span>Конструкторское бюро цифровых систем</span>
+          <strong>ПРОМАВТОМАТИКА</strong>
+        </div>
+      </div>
       <div className="hero-blueprint" aria-hidden="true">
         <span className="blueprint-line blueprint-line--h" />
         <span className="blueprint-line blueprint-line--v" />
